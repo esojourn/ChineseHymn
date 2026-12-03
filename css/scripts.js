@@ -234,7 +234,11 @@ window.onscroll = function() {scrollFunction()};
 // 修改原有的滚动函数，增加对鼠标位置的判断
 function scrollFunction() {
     var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    if (menuButton) {
+    // 自动滚动跟随期间保持隐藏，手动接管后再按滚动方向显示
+    if (menuButton && document.body.classList.contains('sync-following')) {
+        menuButton.style.opacity = "0";
+        menuButton.style.visibility = "hidden";
+    } else if (menuButton) {
         if (scrollTop > lastScrollTop && !isMouseInCorner) {
             // 向下滚动且鼠标不在左上角区域时，淡出按钮
             menuButton.style.opacity = "0";

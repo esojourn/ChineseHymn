@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const fixture = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/css/styles.css">
 <style>body{margin:0}.text-inner{width:600px;margin:200px auto 800px}.sync-line{height:100px}#mySidenav{position:fixed;top:0;left:0;width:150px;background:white;z-index:10}</style></head>
-<body><aside id="mySidenav"><button id="ordinary">菜单</button><input type="checkbox" id="auto-scroll"><p id="auto-scroll-status"></p></aside>
+<body><span class="menu-button">&#9776;</span><aside id="mySidenav"><button id="ordinary">菜单</button><input type="checkbox" id="auto-scroll"><p id="auto-scroll-status"></p></aside>
 <audio></audio><div class="text-inner"><pre>${Array.from({length:40}, (_, i) => '歌词第' + i + '行').join('\n')}</pre></div>
 <script src="/css/js.cookie-2.2.1.min.js"></script><script src="/css/lyric-sync-core.js"></script><script src="/css/lyric-sync.js"></script></body></html>`;
 const server = http.createServer((req, res) => {
@@ -102,12 +102,15 @@ const server = http.createServer((req, res) => {
         await page.waitForTimeout(100);
         assert.equal(await page.evaluate(() => scrollY), returning, 'buffering holds position');
         await page.evaluate(() => { media.ready = 4; document.querySelector('audio').dispatchEvent(new Event('playing')); });
+        await page.waitForTimeout(300);
+        assert.equal(await page.locator('.menu-button').isVisible(), false, 'menu hides while following');
         await page.locator('#ordinary').click();
         assert.equal(await page.evaluate(() => controller.enabled), true, 'menu click does not take over');
         await page.mouse.move(800, 500);
         await page.mouse.wheel(0, 150);
         await page.waitForTimeout(150);
         assert.equal(await page.evaluate(() => controller.enabled), false);
+        assert.equal(await page.evaluate(() => document.body.classList.contains('sync-following')), false, 'takeover ends menu hiding');
         assert.equal(await page.evaluate(() => manualCount), 1);
         const manualY = await page.evaluate(() => scrollY);
         await page.evaluate(() => { media.time = 60; });
@@ -405,7 +408,9 @@ const server = http.createServer((req, res) => {
             assert.ok(await page.evaluate(() => document.querySelector('.text-inner img').getBoundingClientRect().width) <= 390);
             await page.evaluate(() => scrollTo(0, 1000));
             await page.waitForTimeout(100);
-            assert.equal(await page.locator('.menu-button').isVisible(), true);
+            await page.evaluate(() => scrollTo(0, 600));
+            await page.waitForTimeout(100);
+            assert.equal(await page.locator('.menu-button').isVisible(), true, 'scrolling up shows the mobile menu');
             assert.deepEqual(errors, []);
             console.log('PASS: actual PHP catalog, text/image player, invalid ID and mobile menu visibility');
         }

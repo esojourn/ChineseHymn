@@ -103,12 +103,12 @@
             this.positions = [];
             this.abort = new AbortController();
             const listen = (target, event, handler, options = {}) => target.addEventListener(event, handler, { ...options, signal: this.abort.signal });
-            listen(audio, 'playing', () => { this.playing = true; this.lastClock = null; this.start(); });
+            listen(audio, 'playing', () => { this.playing = true; this.lastClock = null; this.start(); this.markFollowing(); });
             for (const event of ['pause', 'waiting', 'ended', 'seeking']) {
-                listen(audio, event, () => { this.playing = false; this.stop(); });
+                listen(audio, event, () => { this.playing = false; this.stop(); this.markFollowing(); });
             }
-            listen(audio, 'seeked', () => { this.playing = !audio.paused && audio.readyState >= 3; this.rejoin(); });
-            listen(document, 'visibilitychange', () => { if (document.hidden) this.stop(); else this.rejoin(); });
+            listen(audio, 'seeked', () => { this.playing = !audio.paused && audio.readyState >= 3; this.rejoin(); this.markFollowing(); });
+            listen(document, 'visibilitychange', () => { if (document.hidden) this.stop(); else this.rejoin(); this.markFollowing(); });
             listen(window, 'resize', () => this.rejoin());
             listen(content, 'load', () => this.rejoin(), { capture: true });
             listen(audio, 'loadedmetadata', () => this.rejoin());
@@ -203,6 +203,12 @@
             this.enabled = enabled;
             if (enabled) this.rejoin();
             else this.stop();
+            this.markFollowing();
+        }
+
+        // Lets the page hide the menu button while playback is being followed.
+        markFollowing() {
+            document.body?.classList.toggle('sync-following', this.enabled && this.playing && !document.hidden);
         }
 
         manual() {
@@ -318,7 +324,7 @@
             if (active || this.join) this.start();
         }
 
-        destroy() { this.stop(); this.abort.abort(); this.returnDot?.remove(); }
+        destroy() { this.stop(); this.abort.abort(); this.returnDot?.remove(); document.body?.classList.remove('sync-following'); }
     }
 
     async function sha256(buffer) {

@@ -92,10 +92,10 @@
     }
 
     class Controller {
-        constructor(audio, content, data, track, onManual = () => {}) {
+        constructor(audio, content, data, track, onManual = () => {}, returnLead) {
             this.audio = audio;
             this.content = content;
-            this.data = track.cues ? { ...data, cues: track.cues } : data;
+            this.data = { ...data, cues: Core.playbackCues(data, track, returnLead) };
             this.track = track;
             this.onManual = onManual;
             this.enabled = false;

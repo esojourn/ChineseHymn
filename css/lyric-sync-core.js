@@ -121,6 +121,23 @@
         return errors;
     }
 
+    function playbackCues(data, track, returnLead = 1) {
+        const cues = track.cues || data.cues;
+        if (data.source.type !== 'image' || !returnLead) return cues;
+        return cues.map((cue, index) => {
+            const previous = cues[index - 1];
+            if (!previous || cue.transition !== 'return' || !/chorus/i.test(previous.region) ||
+                /chorus/i.test(cue.region) || data.regions[cue.region].top >= data.regions[previous.region].top) return cue;
+            // Shift the whole movement, keeping its duration and the preceding cue in order.
+            const start = cue.moveStart ?? cue.at;
+            const lead = Math.min(returnLead, start - previous.at, cue.at - previous.at - 0.001);
+            if (lead <= 0) return cue;
+            const shifted = { ...cue, at: cue.at - lead };
+            if (cue.moveStart !== undefined) shifted.moveStart -= lead;
+            return shifted;
+        });
+    }
+
     function ease(value) {
         const x = Math.max(0, Math.min(1, value));
         return x * x * (3 - 2 * x);
@@ -232,5 +249,5 @@
         return beside(row);
     }
 
-    return { normalizeText, validate, ease, locate, regionTarget, textTarget, previewTargets, imageTarget, imageReturnAnchor };
+    return { normalizeText, validate, playbackCues, ease, locate, regionTarget, textTarget, previewTargets, imageTarget, imageReturnAnchor };
 });

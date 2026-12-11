@@ -23,6 +23,27 @@ test('a reviewed image can revisit an earlier region after an instrumental inter
     assert.equal(Core.locate(data.cues, 50).progress, 0);
 });
 
+test('only upward returns from an image chorus get one extra second to read', () => {
+    const data = fixture();
+    data.regions.s6_chorus = data.regions.bottom;
+    const chorus = { at: 45, region: 's6_chorus' };
+    const verse = { at: 55, region: 'top', transition: 'return' };
+    const next = { at: 65, region: 'bottom' };
+    const track = { cues: [chorus, verse, next] };
+    const adjusted = Core.playbackCues(data, track);
+    assert.deepEqual(adjusted, [chorus, { ...verse, at: 54 }, next]);
+    assert.equal(Core.locate(adjusted, 54).to, 1);
+    assert.equal(verse.at, 55);
+    assert.deepEqual(Core.playbackCues(data, {}), data.cues);
+    assert.deepEqual(Core.playbackCues({ ...data, source: { type: 'text' } }, track), track.cues);
+    assert.deepEqual(Core.playbackCues(data, { cues: [chorus, { ...verse, region: 'bottom' }] })[1].at, 55);
+
+    const movement = { ...verse, moveStart: 50 };
+    assert.deepEqual(Core.playbackCues(data, { cues: [chorus, movement] })[1], { ...movement, at: 54, moveStart: 49 });
+    const tight = Core.playbackCues(data, { cues: [chorus, { ...verse, at: 45.5 }] });
+    assert.ok(tight[1].at > chorus.at && tight[1].at < 45.5);
+});
+
 test('image return hints use valid coordinates inside the referenced lyric region', () => {
     const data = fixture();
     data.imageLayout = { mode: 'center-preview', previewFraction: 1,

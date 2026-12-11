@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>荣归天父歌 · 副歌回跳试听</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #faf9f5; }
+        main { width: min(96%, 960px); margin: 36vh auto 55vh; }
+        main img { display: block; width: 100%; }
+        aside { position: fixed; inset: auto 0 0; z-index: 1; background: white; border-top: 1px solid #ccc; padding: 10px 3vw; }
+        h1 { font-size: 1.05rem; margin: 0 0 6px; }
+        p { margin: 4px 0 8px; font-size: .9rem; }
+        button, select { font: inherit; margin: 2px; padding: .35em .6em; }
+        button[aria-pressed="true"] { background: #205699; color: white; border-color: #205699; }
+    </style>
+</head>
+<body class="sync-player">
+    <main><img src="../data/05-011荣归天父歌.jpg" alt="《荣归天父歌》原谱"></main>
+    <aside class="sync-editor-controls">
+        <h1>05-011 荣归天父歌 · 副歌回跳试听</h1>
+        <label>试听片段 <select id="pass"><option value="0">第一次副歌 → 第二段</option><option value="1">第二次副歌 → 第三段</option></select></label>
+        <p>点击一个档位，从同一句副歌末尾开始听。回到上方后，蓝点会标出下一段的第一句。</p>
+        <div id="choices" role="group" aria-label="回跳提前量">
+            <button data-lead="0" disabled>原版</button>
+            <button data-lead="0.5" disabled>提前 0.5 秒</button>
+            <button data-lead="0.75" disabled>提前 0.75 秒</button>
+            <button data-lead="1" disabled>提前 1 秒</button>
+            <button id="stop" disabled>停止</button>
+        </div>
+        <span id="status" role="status">正在载入曲谱和音频…</span>
+    </aside>
+    <audio preload="auto"></audio>
+    <script src="../css/lyric-sync-core.js"></script>
+    <script src="../css/lyric-sync.js"></script>
+    <script>
+        // Excerpts from 05-011's reviewed timeline, embedded for offline playback.
+        const regions = {
+            s6_chorus: { kind: 'image', top: 0.831538, bottom: 0.922778 },
+            s1_v2: { kind: 'image', top: 0.18819, bottom: 0.279983 },
+            s2_v2: { kind: 'image', top: 0.344321, bottom: 0.43556 },
+            s1_v3: { kind: 'image', top: 0.221409, bottom: 0.312649 },
+            s2_v3: { kind: 'image', top: 0.376987, bottom: 0.468226 }
+        };
+        const excerpts = [
+            [{ at: 56.7, region: 's6_chorus' }, { at: 67.85, region: 's1_v2', transition: 'return' }, { at: 77.8, region: 's2_v2' }],
+            [{ at: 118, region: 's6_chorus' }, { at: 129.15, region: 's1_v3', transition: 'return' }, { at: 139.1, region: 's2_v3' }]
+        ];
+        const audio = document.querySelector('audio');
+        const content = document.querySelector('main');
+        const buttons = [...document.querySelectorAll('[data-lead]')];
+        const pass = document.querySelector('#pass');
+        const status = document.querySelector('#status');
+        const stopButton = document.querySelector('#stop');
+        let controller, end;
+
+        function stop(message) {
+            audio.pause();
+            controller?.destroy();
+            controller = null;
+            stopButton.disabled = true;
+            status.textContent = message;
+        }
+
+        function preview(button) {
+            stop('正在试听…');
+            const cues = excerpts[Number(pass.value)];
+            const verse = cues[1];
+            audio.currentTime = verse.at - 6;
+            end = verse.at + 7;
+            controller = new HymnSync.Controller(audio, content, {
+                source: { type: 'image' }, imageLayout: { mode: 'center-preview', previewFraction: 1 }, regions, cues
+            }, { offset: 0 }, () => stop('已停止跟随，点击档位可重新试听。'), Number(button.dataset.lead));
+            window.scrollTo(0, controller.positions[0]);
+            controller.setEnabled(true);
+            for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+            stopButton.disabled = false;
+            status.textContent = `正在试听${button.textContent}，片段约 13 秒。`;
+            audio.play().catch(error => {
+                if (error.name !== 'AbortError') stop('播放失败，请重新点击档位。');
+            });
+        }
+
+        for (const button of buttons) button.onclick = () => preview(button);
+        pass.onchange = () => {
+            stop('请选择档位试听。');
+            for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+        };
+        stopButton.onclick = () => stop('已停止，点击档位可重新试听。');
+        audio.ontimeupdate = () => {
+            if (controller && audio.currentTime >= end) stop('片段结束，可点击其他档位对比。');
+        };
+        audio.onerror = () => stop('音频读取失败，请检查曲库中的 05-011 音频。');
+        async function ready() {
+            const file = '../data/05-011荣归天父歌.mp3';
+            // Buffer the short sample track so seeking also works on simple static servers.
+            if (location.protocol === 'file:') audio.src = file;
+            else {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error('音频读取失败');
+                audio.src = URL.createObjectURL(await response.blob());
+            }
+            await content.querySelector('img').decode();
+            if (!audio.readyState) await new Promise((resolve, reject) => {
+                if (audio.error) return reject(audio.error);
+                audio.addEventListener('loadedmetadata', resolve, { once: true });
+                audio.addEventListener('error', reject, { once: true });
+            });
+            for (const button of buttons) button.disabled = false;
+            status.textContent = '请选择档位试听。';
+        }
+        ready().catch(() => stop('素材读取失败，请在项目的 tools 目录中打开本页。'));
+    </script>
+</body>
+</html>

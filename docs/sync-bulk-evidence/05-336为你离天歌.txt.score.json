@@ -1,0 +1,239 @@
+{
+  "songId": "05-336",
+  "source": "05-336为你离天歌.txt",
+  "sourceHash": "51ac0f77165256c11dc50922fe949bbcfefed48dcf7f5eb3f1007dd0aea67718",
+  "trackHashes": [
+    {
+      "file": "05-336为你离天歌-领唱.mp3",
+      "sha256": "0adb7525a49a4b2d8380ae7cde1aebdc6e9ff6ff5a990bc1027c8c2abd35c66e"
+    }
+  ],
+  "scoreMatching": {
+    "method": "原谱为6/8拍，每行含弱起，共四小节。以上一版谱面匹配给出的首行位置及周期为搜索起点，按行测量各段相对首段的频谱相似度，再独立查找弱起音。",
+    "reference": {
+      "revision": "cd30428",
+      "source": "05-336为你离天歌.jpg",
+      "sourceHash": "40e50932a77cff7cc76ab28f17de08cfa58dbb50c9cd32948e07a24c26925b65",
+      "firstPickupEstimate": 4.8,
+      "periodEstimate": 36.3
+    },
+    "analysis": {
+      "sampleRate": 16000,
+      "window": "Hann",
+      "windowSamples": 1024,
+      "hopSamples": 160,
+      "similarity": "7.6 秒对数幅度谱去均值，逐帧余弦相似度取平均，在各段预估位置前后 0.45 秒内搜索。",
+      "onset": "在各句预测起点前后 0.15 秒内取频谱正差总和峰值，使用后一帧的中心时间。at 为额外提前 1.5 秒前的时间。",
+      "lyricReview": "新版首句为‘你为我离天庭’，旧谱为‘我为你离天庭’。每段分前后两组，分别用原录音及削弱伴奏后的音频做 FireRedASR2-AED CTC 对比。两组音频的 10 个片段均更支持将新版的‘你’和‘我’互换。此为机器判断，未人工听审。两版各句字数相同，按新版行序跟随乐句。",
+      "ending": "录音末尾没有可单独定位的阿们乐句，第 27 行与第 26 行一起显示。"
+    },
+    "measurements": [
+      {
+        "region": "r1",
+        "verse": 1,
+        "phrase": 1,
+        "at": 4.84,
+        "shiftSeconds": 0.0,
+        "similarity": 1.0,
+        "flux": 220.63
+      },
+      {
+        "region": "r2",
+        "verse": 1,
+        "phrase": 2,
+        "at": 13.9,
+        "shiftSeconds": 0.0,
+        "similarity": 1.0,
+        "flux": 234.2
+      },
+      {
+        "region": "r3",
+        "verse": 1,
+        "phrase": 3,
+        "at": 22.96,
+        "shiftSeconds": 0.0,
+        "similarity": 1.0,
+        "flux": 228.5
+      },
+      {
+        "region": "r4",
+        "verse": 1,
+        "phrase": 4,
+        "at": 32.02,
+        "shiftSeconds": 0.0,
+        "similarity": 1.0,
+        "flux": 221.37
+      },
+      {
+        "region": "r5",
+        "verse": 2,
+        "phrase": 1,
+        "at": 41.11,
+        "shiftSeconds": 36.26,
+        "similarity": 0.8727,
+        "flux": 204.87
+      },
+      {
+        "region": "r6",
+        "verse": 2,
+        "phrase": 2,
+        "at": 50.16,
+        "shiftSeconds": 36.26,
+        "similarity": 0.8819,
+        "flux": 230.15
+      },
+      {
+        "region": "r7",
+        "verse": 2,
+        "phrase": 3,
+        "at": 59.22,
+        "shiftSeconds": 36.26,
+        "similarity": 0.9002,
+        "flux": 241.62
+      },
+      {
+        "region": "r8",
+        "verse": 2,
+        "phrase": 4,
+        "at": 68.28,
+        "shiftSeconds": 36.26,
+        "similarity": 0.8881,
+        "flux": 223.17
+      },
+      {
+        "region": "r9",
+        "verse": 3,
+        "phrase": 1,
+        "at": 77.37,
+        "shiftSeconds": 72.52,
+        "similarity": 0.8691,
+        "flux": 215.79
+      },
+      {
+        "region": "r10",
+        "verse": 3,
+        "phrase": 2,
+        "at": 86.42,
+        "shiftSeconds": 72.52,
+        "similarity": 0.8816,
+        "flux": 210.83
+      },
+      {
+        "region": "r11",
+        "verse": 3,
+        "phrase": 3,
+        "at": 95.48,
+        "shiftSeconds": 72.52,
+        "similarity": 0.91,
+        "flux": 221.55
+      },
+      {
+        "region": "r12",
+        "verse": 3,
+        "phrase": 4,
+        "at": 104.54,
+        "shiftSeconds": 72.52,
+        "similarity": 0.9003,
+        "flux": 211.91
+      },
+      {
+        "region": "r13",
+        "verse": 4,
+        "phrase": 1,
+        "at": 113.63,
+        "shiftSeconds": 108.79,
+        "similarity": 0.8815,
+        "flux": 220.56
+      },
+      {
+        "region": "r14",
+        "verse": 4,
+        "phrase": 2,
+        "at": 122.69,
+        "shiftSeconds": 108.79,
+        "similarity": 0.8909,
+        "flux": 214.59
+      },
+      {
+        "region": "r15",
+        "verse": 4,
+        "phrase": 3,
+        "at": 131.74,
+        "shiftSeconds": 108.79,
+        "similarity": 0.8968,
+        "flux": 218.09
+      },
+      {
+        "region": "r16",
+        "verse": 4,
+        "phrase": 4,
+        "at": 140.8,
+        "shiftSeconds": 108.79,
+        "similarity": 0.8919,
+        "flux": 219.99
+      },
+      {
+        "region": "r17",
+        "verse": 5,
+        "phrase": 1,
+        "at": 149.89,
+        "shiftSeconds": 145.05,
+        "similarity": 0.873,
+        "flux": 226.79
+      },
+      {
+        "region": "r18",
+        "verse": 5,
+        "phrase": 2,
+        "at": 158.95,
+        "shiftSeconds": 145.05,
+        "similarity": 0.8851,
+        "flux": 219.28
+      },
+      {
+        "region": "r19",
+        "verse": 5,
+        "phrase": 3,
+        "at": 168.01,
+        "shiftSeconds": 145.05,
+        "similarity": 0.901,
+        "flux": 221.66
+      },
+      {
+        "region": "r20",
+        "verse": 5,
+        "phrase": 4,
+        "at": 177.07,
+        "shiftSeconds": 145.05,
+        "similarity": 0.8949,
+        "flux": 228.41
+      }
+    ],
+    "scoreReadingPreviews": {
+      "version": 1,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  "status": "ready",
+  "cueCount": 20
+}

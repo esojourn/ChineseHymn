@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "songId": "05-204",
+  "status": "reviewed",
+  "source": {
+    "file": "05-204时常祈祷歌.jpg",
+    "sha256": "f935a10fee85a47687a8ec98ab486d6f986d030c97d1da8ad0182a9ede9d2621",
+    "type": "image"
+  },
+  "tracks": [
+    {
+      "file": "05-204时常祈祷歌.mp3",
+      "sha256": "2c6c38c0954056bdcdfe769b31d125876525f8eb881665e54c2cc2089e0c7276",
+      "duration": 138.919184,
+      "offset": 0,
+      "reviewed": true
+    }
+  ],
+  "regions": {
+    "s1_v1": {
+      "kind": "image",
+      "top": 0.14799,
+      "bottom": 0.224794
+    },
+    "s1_v2": {
+      "kind": "image",
+      "top": 0.179321,
+      "bottom": 0.256125
+    },
+    "s1_v3": {
+      "kind": "image",
+      "top": 0.210653,
+      "bottom": 0.287457
+    },
+    "s2_v1": {
+      "kind": "image",
+      "top": 0.313786,
+      "bottom": 0.39059
+    },
+    "s2_v2": {
+      "kind": "image",
+      "top": 0.345117,
+      "bottom": 0.421922
+    },
+    "s2_v3": {
+      "kind": "image",
+      "top": 0.376449,
+      "bottom": 0.453253
+    },
+    "s3_v1": {
+      "kind": "image",
+      "top": 0.482846,
+      "bottom": 0.55965
+    },
+    "s3_v2": {
+      "kind": "image",
+      "top": 0.514178,
+      "bottom": 0.590982
+    },
+    "s3_v3": {
+      "kind": "image",
+      "top": 0.545509,
+      "bottom": 0.622313
+    },
+    "s4_v1": {
+      "kind": "image",
+      "top": 0.648642,
+      "bottom": 0.725446
+    },
+    "s4_v2": {
+      "kind": "image",
+      "top": 0.679974,
+      "bottom": 0.756778
+    },
+    "s4_v3": {
+      "kind": "image",
+      "top": 0.711305,
+      "bottom": 0.78811
+    }
+  },
+  "cues": [
+    {
+      "at": 5.4,
+      "region": "s1_v1",
+      "label": "第1段：第1谱行",
+      "transition": "intro",
+      "moveStart": 0.0
+    },
+    {
+      "at": 16.38,
+      "region": "s2_v1",
+      "label": "第1段：第2谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 27.35,
+      "region": "s3_v1",
+      "label": "第1段：第3谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 38.34,
+      "region": "s4_v1",
+      "label": "第1段：第4谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 49.38,
+      "region": "s1_v2",
+      "label": "第2段：第1谱行",
+      "transition": "return"
+    },
+    {
+      "at": 60.36,
+      "region": "s2_v2",
+      "label": "第2段：第2谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 71.33,
+      "region": "s3_v2",
+      "label": "第2段：第3谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 82.32,
+      "region": "s4_v2",
+      "label": "第2段：第4谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 93.35,
+      "region": "s1_v3",
+      "label": "第3段：第1谱行",
+      "transition": "return"
+    },
+    {
+      "at": 104.34,
+      "region": "s2_v3",
+      "label": "第3段：第2谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 115.31,
+      "region": "s3_v3",
+      "label": "第3段：第3谱行",
+      "transition": "reading"
+    },
+    {
+      "at": 126.29,
+      "region": "s4_v3",
+      "label": "第3段：第4谱行",
+      "transition": "reading"
+    }
+  ],
+  "activation": {
+    "policy": "automatic",
+    "listeningReviewRequired": false
+  },
+  "provenance": {
+    "method": "原谱逐行定位，按压缩后伴奏的起音和重复乐句频谱校准。",
+    "performanceOrder": [
+      {
+        "region": "s1_v1",
+        "text": "求主教我常祈祷，将心放在主面前；",
+        "label": "第1段：第1谱行"
+      },
+      {
+        "region": "s2_v1",
+        "text": "求主按照你应许，使我得蒙你爱怜。",
+        "label": "第1段：第2谱行"
+      },
+      {
+        "region": "s3_v1",
+        "text": "我今寻求主帮助，我今叩门求主开；",
+        "label": "第1段：第3谱行"
+      },
+      {
+        "region": "s4_v1",
+        "text": "我在主前不隐瞒，带着罪过向前来。",
+        "label": "第1段：第4谱行"
+      },
+      {
+        "region": "s1_v2",
+        "text": "慈悲救主认识我，要用宝血洗我心，",
+        "label": "第2段：第1谱行"
+      },
+      {
+        "region": "s2_v2",
+        "text": "使我心里全清洁，听见慈悲主声音；",
+        "label": "第2段：第2谱行"
+      },
+      {
+        "region": "s3_v2",
+        "text": "主的教训比蜜甜，主的诫命胜黄金，",
+        "label": "第2段：第3谱行"
+      },
+      {
+        "region": "s4_v2",
+        "text": "我愿万事听从主，欢喜与主永相亲。",
+        "label": "第2段：第4谱行"
+      },
+      {
+        "region": "s1_v3",
+        "text": "主啊，求你帮助我，使我能够传福音；",
+        "label": "第3段：第1谱行"
+      },
+      {
+        "region": "s2_v3",
+        "text": "我要为你作见证，我要为你爱乡邻。",
+        "label": "第3段：第2谱行"
+      },
+      {
+        "region": "s3_v3",
+        "text": "我心我舌虽愚笨，主仍爱我不丢弃；",
+        "label": "第3段：第3谱行"
+      },
+      {
+        "region": "s4_v3",
+        "text": "求你使我言行好，随时随地传扬你。",
+        "label": "第3段：第4谱行"
+      }
+    ],
+    "evidence": "docs/sync-bulk-evidence/05-204时常祈祷歌.jpg.score.json",
+    "timingAdjustment": {
+      "version": 1,
+      "requestId": "user-preview-2026-11-01",
+      "advanceSeconds": 1.5,
+      "clampAtZero": true,
+      "baselineSha256": "f8149e4d0e1a798189952757934291697cabcd3315d93bf3d3e878f04f09a0b8",
+      "reason": "用户试听后要求在现有时间点基础上统一提前1.5秒；不重新识别。"
+    }
+  },
+  "imageLayout": {
+    "mode": "center-preview",
+    "previewFraction": 1
+  }
+}
